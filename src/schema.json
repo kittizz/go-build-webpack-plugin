@@ -19,6 +19,10 @@
         "cwd": {
           "type": "string",
           "minLength": 1
+        },
+        "env": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": ["resourcePath", "outputPath", "mode"]
@@ -27,12 +31,12 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "inject": {"type": "boolean"},
+    "inject": { "type": "boolean" },
     "build": {
       "type": "array",
       "minItems": 1,
       "items": {
-        "anyOf": [{"$ref": "#/definitions/ObjectPattern"}]
+        "anyOf": [{ "$ref": "#/definitions/ObjectPattern" }]
       }
     }
   },
