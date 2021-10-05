@@ -21,7 +21,7 @@
           "minLength": 1
         },
         "env": {
-          "type": "string",
+          "type": "object",
           "minLength": 1
         }
       },
