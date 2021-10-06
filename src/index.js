@@ -176,30 +176,27 @@ class GoBuildWebpackPlugin {
           'Build key arguments must contain at least one object element with "resourcePath", "outputPath" & "mode" keys set.'
         );
       }
-      if (this.inject === true) {
-        this.inject = false;
-        this.build.forEach((b) => {
-          if (!b.resourcePath || !b.outputPath || !b.mode || !b.env) {
-            return new Error(
-              'Build key arguments must contain "resourcePath", "outputPath" & "mode" & "env".'
-            );
-          }
-          let cmd = '';
-          if (b.mode === 'ignore') {
-            // Do a normal build
-            cmd = `go build -o ${b.outputPath} ${b.resourcePath}`; // Can be a go file or a package
-            exec(
-              cmd,
-              { cwd: b.cwd || '', env: b.env },
-              (error, stdout, stderr) => {
-                if (error) {
-                  return error, null;
-                }
+      this.build.forEach((b) => {
+        if (!b.resourcePath || !b.outputPath || !b.mode || !b.env) {
+          return new Error(
+            'Build key arguments must contain "resourcePath", "outputPath" & "mode" & "env".'
+          );
+        }
+        let cmd = '';
+        if (b.mode === 'ignore') {
+          // Do a normal build
+          cmd = `go build -o ${b.outputPath} ${b.resourcePath}`; // Can be a go file or a package
+          exec(
+            cmd,
+            { cwd: b.cwd || '', env: b.env },
+            (error, stdout, stderr) => {
+              if (error) {
+                return error, null;
               }
-            );
-          }
-        });
-      }
+            }
+          );
+        }
+      });
     });
   }
 }
